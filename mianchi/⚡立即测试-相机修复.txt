@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════
+⚡ 相机控制修复 - 立即测试
+═══════════════════════════════════════════════
+
+🔥 已完成的关键修复：
+
+1. ✅ 调整初始化顺序（相机优先）
+2. ✅ 禁用地形碰撞检测
+3. ✅ 禁用深度测试
+4. ✅ 添加延迟确认机制
+5. ✅ 修复CSS pointer-events
+
+───────────────────────────────────────────────
+
+🚀 立即执行：
+
+第1步：完全刷新
+   1. Ctrl + Shift + Delete
+   2. 清除缓存
+   3. 关闭浏览器
+   4. 重新打开
+   5. Ctrl + F5
+
+第2步：测试相机
+   1. 打开淹没分析页面
+   2. F12 打开控制台
+   3. 应该看到：
+      ✅ 相机控制已启用（优先级最高）
+      💡 测试：左键拖动地球应该能旋转
+      
+   4. 1秒后应该看到：
+      ✅ 相机控制状态正常
+      
+   5. 鼠标放在地球上（不要在面板上）
+   6. 左键拖动 → 应该旋转 ✅
+
+───────────────────────────────────────────────
+
+🔍 如果还是不能移动：
+
+在控制台输入以下命令：
+
+```javascript
+// 检查相机状态
+const viewer = window.floodViewer
+if (viewer) {
+  const ctrl = viewer.scene.screenSpaceCameraController
+  console.log('相机控制状态:')
+  console.log('- enableRotate:', ctrl.enableRotate)
+  console.log('- enableZoom:', ctrl.enableZoom)
+  console.log('- enableInputs:', ctrl.enableInputs)
+  console.log('- enableCollisionDetection:', ctrl.enableCollisionDetection)
+  
+  // 强制启用
+  ctrl.enableRotate = true
+  ctrl.enableZoom = true
+  ctrl.enableTilt = true
+  ctrl.enableLook = true
+  ctrl.enableTranslate = true
+  ctrl.enableInputs = true
+  ctrl.enableCollisionDetection = false
+  
+  viewer.scene.globe.depthTestAgainstTerrain = false
+  
+  console.log('✅ 已强制启用，现在尝试拖动地球')
+}
+```
+
+───────────────────────────────────────────────
+
+📊 对比其他模块：
+
+如果其他模块可以移动，请告诉我：
+1. 哪个模块可以移动？（文件名）
+2. 那个模块的控制台有什么日志？
+3. 截图给我看
+
+我会复制那个模块的设置到淹没分析。
+
+───────────────────────────────────────────────
+
+💡 临时解决方案：
+
+如果刷新后还是不行，在控制台粘贴这个：
+
+```javascript
+setTimeout(() => {
+  const viewer = window.floodViewer
+  if (viewer) {
+    const ctrl = viewer.scene.screenSpaceCameraController
+    ctrl.enableRotate = true
+    ctrl.enableZoom = true
+    ctrl.enableTilt = true
+    ctrl.enableLook = true
+    ctrl.enableTranslate = true
+    ctrl.enableInputs = true
+    ctrl.enableCollisionDetection = false
+    ctrl.minimumZoomDistance = 10
+    ctrl.maximumZoomDistance = 50000000
+    viewer.scene.globe.depthTestAgainstTerrain = false
+    console.log('✅ 相机控制已手动启用')
+  }
+}, 2000)
+```
+
+然后尝试拖动地球。
+
+───────────────────────────────────────────────
+
+⚠️ 重要提示：
+
+鼠标必须在地球上（黑色区域），不要在面板上！
+
+面板会拦截鼠标事件，所以要在面板之外的地球表面拖动。
+
+───────────────────────────────────────────────
+
+立即刷新测试！ 🚀
+
+如果还是不行，运行诊断命令并截图给我！

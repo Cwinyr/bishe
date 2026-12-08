@@ -1,0 +1,56 @@
+{
+  "code": 0,
+  "data": [
+    {
+      "id": 521,
+      "createTime": 1668436472000,
+      "pid": 13,
+      "typeName": "砂砾层",
+      "typeCode": "tileset",
+      "sort": 0,
+      "description": "砂砾层简介",
+      "layer": "./1/tileset.json"
+    },
+    {
+      "id": 561,
+      "createTime": 1668436556000,
+      "pid": 13,
+      "typeName": "黏土层",
+      "typeCode": "tileset",
+      "sort": 1,
+      "description": "黏土层简介",
+      "layer": "./2/tileset.json"
+    },
+    {
+      "id": 601,
+      "createTime": 1668436582000,
+      "pid": 13,
+      "typeName": "细砾层",
+      "typeCode": "tileset",
+      "sort": 2,
+      "description": "细砾层简介",
+      "layer": "./3/tileset.json"
+    },
+    {
+      "id": 2,
+      "createTime": 1668865217000,
+      "pid": 13,
+      "typeName": "粉质黏土",
+      "typeCode": "tileset",
+      "sort": 3,
+      "description": "粉质黏土简介",
+      "layer": "./4/tileset.json"
+    },
+    {
+      "id": 9,
+      "createTime": 1668865217000,
+      "pid": 13,
+      "typeName": "表土层",
+      "typeCode": "tileset",
+      "sort": 3,
+      "description": "表土层简介",
+      "layer": "./5/tileset.json"
+    }
+  ],
+  "msg": ""
+}

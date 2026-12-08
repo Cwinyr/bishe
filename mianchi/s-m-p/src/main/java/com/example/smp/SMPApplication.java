@@ -1,0 +1,13 @@
+package com.example.smp;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication(scanBasePackages = {"com.example.smp", "controller"})
+@MapperScan("com.example.smp.mapper")  // 扫描 Mapper 接口所在的包
+public class SMPApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(SMPApplication.class, args);
+    }
+}

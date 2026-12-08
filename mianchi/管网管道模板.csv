@@ -1,0 +1,6 @@
+name,from_node,to_node,length,shape,diameter,roughness
+C1,J1,J2,70.0,CIRCULAR,0.8,0.013
+C2,J2,J3,65.0,CIRCULAR,0.9,0.013
+C3,J3,J4,68.0,CIRCULAR,1.0,0.013
+C4,J4,J5,72.0,CIRCULAR,1.0,0.013
+C5,J5,O1,150.0,CIRCULAR,1.2,0.013

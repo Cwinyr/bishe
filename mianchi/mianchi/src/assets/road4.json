@@ -1,0 +1,266 @@
+{
+	"type": "FeatureCollection",
+	"name": "渑池县九六八煤矿完整管网系统",
+	"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+	"features": [
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N001",
+		  "type": "water_source",
+		  "elevation": -2.0,
+		  "pressure": 1.2,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7615, 34.8219]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N002",
+		  "type": "valve",
+		  "elevation": -2.0,
+		  "status": "open"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7618, 34.8217]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N003",
+		  "type": "junction",
+		  "elevation": -2.0,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7621, 34.8216]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N004",
+		  "type": "hydrant",
+		  "elevation": -2.0,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7624, 34.8214]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N005",
+		  "type": "sewer_outlet",
+		  "elevation": -2.0,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7628, 34.8212]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N006",
+		  "type": "gas_valve",
+		  "elevation": -2.0,
+		  "status": "open"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7616, 34.8213]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N007",
+		  "type": "inspection_chamber",
+		  "elevation": -2.0,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7620, 34.8211]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "N008",
+		  "type": "junction",
+		  "elevation": -2.0,
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "Point",
+		  "coordinates": [111.7616, 34.8218]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-W001",
+		  "type": "water_supply",
+		  "from_node": "N001",
+		  "to_node": "N002",
+		  "node_ids": ["N001", "N008", "N002"],
+		  "material": "steel",
+		  "diameter": 0.25,
+		  "wall_thickness": 0.01,
+		  "length": 85.6,
+		  "roughness": 0.01,
+		  "pressure": 1.0,
+		  "flow_capacity": 120,
+		  "installation_date": "2015-05-10",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7615, 34.8219],
+			[111.7616, 34.8218],
+			[111.7618, 34.8217]
+		  ]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-W002",
+		  "type": "water_supply",
+		  "from_node": "N002",
+		  "to_node": "N003",
+		  "node_ids": ["N002", "N003"],
+		  "material": "HDPE",
+		  "diameter": 0.2,
+		  "wall_thickness": 0.008,
+		  "length": 92.3,
+		  "roughness": 0.008,
+		  "pressure": 0.8,
+		  "flow_capacity": 90,
+		  "installation_date": "2018-08-15",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7618, 34.8217],
+			[111.7621, 34.8216]
+		  ]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-W003",
+		  "type": "water_supply",
+		  "from_node": "N003",
+		  "to_node": "N004",
+		  "node_ids": ["N003", "N004"],
+		  "material": "HDPE",
+		  "diameter": 0.15,
+		  "wall_thickness": 0.006,
+		  "length": 78.2,
+		  "roughness": 0.008,
+		  "pressure": 0.6,
+		  "flow_capacity": 60,
+		  "installation_date": "2019-03-22",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7621, 34.8216],
+			[111.7624, 34.8214]
+		  ]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-S001",
+		  "type": "sewer",
+		  "from_node": "N007",
+		  "to_node": "N005",
+		  "node_ids": ["N007", "N005"],
+		  "material": "concrete",
+		  "diameter": 0.3,
+		  "wall_thickness": 0.015,
+		  "length": 105.4,
+		  "slope": 0.005,
+		  "flow_direction": "downstream",
+		  "installation_date": "2016-07-18",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7620, 34.8211],
+			[111.7628, 34.8212]
+		  ]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-G001",
+		  "type": "gas_drainage",
+		  "from_node": "N006",
+		  "to_node": "N003",
+		  "node_ids": ["N006", "N003"],
+		  "material": "steel",
+		  "diameter": 0.2,
+		  "wall_thickness": 0.01,
+		  "length": 88.7,
+		  "pressure": 0.4,
+		  "flow_capacity": 80,
+		  "installation_date": "2019-11-05",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7616, 34.8213],
+			[111.7621, 34.8216]
+		  ]
+		}
+	  },
+	  {
+		"type": "Feature",
+		"properties": {
+		  "id": "PL-F001",
+		  "type": "fire_protection",
+		  "from_node": "N003",
+		  "to_node": "N007",
+		  "node_ids": ["N003", "N007"],
+		  "material": "ductile_iron",
+		  "diameter": 0.1,
+		  "wall_thickness": 0.005,
+		  "length": 65.2,
+		  "pressure": 1.0,
+		  "flow_capacity": 40,
+		  "installation_date": "2020-04-18",
+		  "status": "active"
+		},
+		"geometry": {
+		  "type": "LineString",
+		  "coordinates": [
+			[111.7621, 34.8216],
+			[111.7620, 34.8211]
+		  ]
+		}
+	  }
+	]
+  }

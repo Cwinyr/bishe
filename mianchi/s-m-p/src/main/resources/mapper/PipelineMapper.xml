@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.smp.mapper.PipelineMapper">
+    <!-- 映射结果 -->
+    <resultMap id="PipelineResultMap" type="com.example.smp.entity.Pipeline">
+        <id property="id" column="id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="parentCategoryId" column="parent_category_id"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+    </resultMap>
+
+    <!-- 增：插入管道 -->
+    <insert id="insert" parameterType="com.example.smp.entity.Pipeline">
+        INSERT INTO pipeline (id, category_id, user_id, parent_id, parent_category_id, latitude, longitude)
+        VALUES (#{id}, #{categoryId}, #{userId}, #{parentId}, #{parentCategoryId}, #{latitude}, #{longitude})
+    </insert>
+
+    <!-- 查：根据 ID 查询 -->
+    <select id="findById" resultMap="PipelineResultMap">
+        SELECT * FROM pipeline WHERE id = #{id}
+    </select>
+
+    <!-- 查：查询所有 -->
+    <select id="findAll" resultMap="PipelineResultMap">
+        SELECT * FROM pipeline
+    </select>
+
+    <!-- 改：更新管道 -->
+    <update id="update" parameterType="com.example.smp.entity.Pipeline">
+        UPDATE pipeline
+        SET category_id = #{categoryId},
+            user_id = #{userId},
+            parent_id = #{parentId},
+            parent_category_id = #{parentCategoryId},
+            latitude = #{latitude},
+            longitude = #{longitude}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删：根据 ID 删除 -->
+    <delete id="delete">
+        DELETE FROM pipeline WHERE id = #{id}
+    </delete>
+</mapper>

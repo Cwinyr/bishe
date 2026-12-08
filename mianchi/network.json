@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "name": "J1",
+      "type": "JUNCTION",
+      "x": 117.1443,
+      "y": 34.2145,
+      "elevation": 50.0,
+      "maxDepth": 3.0,
+      "area": 5.0,
+      "width": 50.0,
+      "imperv": 85.0
+    },
+    {
+      "name": "J2",
+      "type": "JUNCTION",
+      "x": 117.14435,
+      "y": 34.21455,
+      "elevation": 49.5,
+      "maxDepth": 3.0,
+      "area": 6.0,
+      "width": 60.0,
+      "imperv": 80.0
+    },
+    {
+      "name": "J3",
+      "type": "JUNCTION",
+      "x": 117.1444,
+      "y": 34.2146,
+      "elevation": 49.0,
+      "maxDepth": 3.0,
+      "area": 4.0,
+      "width": 40.0,
+      "imperv": 90.0
+    },
+    {
+      "name": "J4",
+      "type": "JUNCTION",
+      "x": 117.14445,
+      "y": 34.21465,
+      "elevation": 48.5,
+      "maxDepth": 3.0,
+      "area": 7.0,
+      "width": 70.0,
+      "imperv": 82.0
+    },
+    {
+      "name": "J5",
+      "type": "JUNCTION",
+      "x": 117.1445,
+      "y": 34.2147,
+      "elevation": 48.0,
+      "maxDepth": 3.0,
+      "area": 5.5,
+      "width": 55.0,
+      "imperv": 88.0
+    },
+    {
+      "name": "O1",
+      "type": "OUTFALL",
+      "x": 117.145,
+      "y": 34.215,
+      "elevation": 45.0,
+      "maxDepth": 0.0,
+      "area": 0.0,
+      "width": 0.0,
+      "imperv": 0.0
+    }
+  ],
+  "conduits": [
+    {
+      "name": "C1",
+      "fromNode": "J1",
+      "toNode": "J2",
+      "length": 70.0,
+      "shape": "CIRCULAR",
+      "diameter": 0.8,
+      "roughness": 0.013
+    },
+    {
+      "name": "C2",
+      "fromNode": "J2",
+      "toNode": "J3",
+      "length": 65.0,
+      "shape": "CIRCULAR",
+      "diameter": 0.9,
+      "roughness": 0.013
+    },
+    {
+      "name": "C3",
+      "fromNode": "J3",
+      "toNode": "J4",
+      "length": 68.0,
+      "shape": "CIRCULAR",
+      "diameter": 1.0,
+      "roughness": 0.013
+    },
+    {
+      "name": "C4",
+      "fromNode": "J4",
+      "toNode": "J5",
+      "length": 72.0,
+      "shape": "CIRCULAR",
+      "diameter": 1.0,
+      "roughness": 0.013
+    },
+    {
+      "name": "C5",
+      "fromNode": "J5",
+      "toNode": "O1",
+      "length": 150.0,
+      "shape": "CIRCULAR",
+      "diameter": 1.2,
+      "roughness": 0.013
+    }
+  ]
+}

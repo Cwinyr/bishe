@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: s-m-p
+  datasource:
+    url: jdbc:mysql://localhost:3306/demo?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+server:
+  port: 8081
+jpa:
+  hibernate:
+    ddl-auto: update
+    show-sql: true
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.smp.entity
+  swmm:
+    binary: "D:/swmm/bin/runswmm.exe"
+    workdir: "D:/swmm/runs"

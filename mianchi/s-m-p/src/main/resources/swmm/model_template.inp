@@ -1,0 +1,57 @@
+[TITLE]
+;; {{MODEL_TITLE}}
+
+[OPTIONS]
+FLOW_UNITS           CMS
+INFILTRATION         CURVE_NUMBER           ; ★ 这里声明用 SCS-CN
+FLOW_ROUTING         DYNWAVE
+START_DATE           {{START_DATE}}
+START_TIME           {{START_TIME}}
+END_DATE             {{END_DATE}}
+END_TIME             {{END_TIME}}
+REPORT_STEP          {{REPORT_STEP}}     ; 00:05:00（和前端时间轴一致）
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         00:00:10
+ALLOW_PONDING        YES
+INERTIAL_DAMPING     PARTIAL
+
+[RAINGAGES]
+;;Name   Format  Interval  SCF   Source     SeriesName
+RG1      INTENSITY  0:05   1.0   TIMESERIES RG1_TS
+
+[TIMESERIES]
+;;Name   Date        Time     Value(mm/hr)
+{{TIMESERIES_ROWS}}             ; 例: RG1_TS  2024-09-01 08:00  12.0
+
+[SUBCATCHMENTS]
+;;Name  Raingage  Outlet  Area(ha)  %Imperv  Width(m)  Slope(%)  CurbLen(m)
+{{SUBCATCHMENT_ROWS}}           ; 例: S1 RG1 J1 12.35 65.0 180.0 1.2 0
+
+[SUBAREAS]
+;;Name  N-Imp  N-Perv  Dstore-Imp(mm)  Dstore-Perv(mm)  %Zero-Imp  RouteTo  %Routed
+{{SUBAREAS_ROWS}}               ; 例: S1 0.013 0.24 1.5 7.0 25 OUTLET 100
+
+[INFILTRATION]
+;;(SCS) Name  CurveNum  DryDays
+{{INFILTRATION_ROWS}}           ; 例: S1  88  5
+
+[JUNCTIONS]
+;;Name  InvertElev(m)  MaxDepth(m)  InitDepth  SurDepth  Aponded
+{{JUNCTION_ROWS}}               ; 例: J1  27.350  3.000  0  0.5  50
+
+[OUTFALLS]
+;;Name  InvertElev  Type    StageData  Gated
+{{OUTFALL_ROWS}}                ; 例: O1  24.000  FREE
+
+[CONDUITS]
+;;Name  FromNode  ToNode  Length(m)  Slope(%)  Roughness_n  InOffset  OutOffset  InitFlow  MaxFlow
+{{CONDUIT_ROWS}}                ; 例: C1 J1 O1  220.0  0.8  0.013  0 0 0 0
+
+[XSECTIONS]
+;;Name  Shape   Geom1   Geom2  Geom3  Geom4  Barrels  Culvert
+{{XSECTION_ROWS}}               ; 例: C1 CIRCULAR 0.80 0 0 0 1
+
+[COORDINATES]
+;;Node  X(lon)    Y(lat)
+{{COORDINATE_ROWS}}             ; 例: J1 117.1443 34.2145

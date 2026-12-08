@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.admin.mapper.PipelineNodeMapper">
+
+    <resultMap id="NodeMap" type="PipelineNode">
+        <id property="id" column="id"/>
+        <result property="nodeName" column="node_name"/>
+        <result property="nodeType" column="node_type"/>
+        <result property="longitude" column="longitude"/>
+        <result property="latitude" column="latitude"/>
+        <result property="elevation" column="elevation"/>
+        <result property="maxDepth" column="max_depth"/>
+        <result property="catchmentArea" column="catchment_area"/>
+        <result property="catchmentWidth" column="catchment_width"/>
+        <result property="impervPercent" column="imperv_percent"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="NodeMap">
+        SELECT * FROM pipeline_node ORDER BY node_name
+    </select>
+
+    <select id="findById" resultMap="NodeMap">
+        SELECT * FROM pipeline_node WHERE id = #{id}
+    </select>
+
+    <select id="findByName" resultMap="NodeMap">
+        SELECT * FROM pipeline_node WHERE node_name = #{nodeName}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM pipeline_node
+    </select>
+
+    <!-- MySQL 空间查询：ST_Distance_Sphere 返回球面距离（米） -->
+    <select id="findNearby" resultMap="NodeMap">
+        SELECT * FROM pipeline_node
+        WHERE geom IS NOT NULL
+          AND ST_Distance_Sphere(geom, POINT(#{lng}, #{lat})) &lt; #{radiusMeters}
+        ORDER BY ST_Distance_Sphere(geom, POINT(#{lng}, #{lat}))
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO pipeline_node (node_name, node_type, longitude, latitude, elevation, max_depth,
+            catchment_area, catchment_width, imperv_percent, description, geom)
+        VALUES (#{nodeName}, #{nodeType}, #{longitude}, #{latitude}, #{elevation}, #{maxDepth},
+            #{catchmentArea}, #{catchmentWidth}, #{impervPercent}, #{description},
+            POINT(#{longitude}, #{latitude}))
+    </insert>
+
+    <update id="update">
+        UPDATE pipeline_node SET
+            node_name = #{nodeName},
+            node_type = #{nodeType},
+            longitude = #{longitude},
+            latitude = #{latitude},
+            elevation = #{elevation},
+            max_depth = #{maxDepth},
+            catchment_area = #{catchmentArea},
+            catchment_width = #{catchmentWidth},
+            imperv_percent = #{impervPercent},
+            description = #{description},
+            geom = POINT(#{longitude}, #{latitude})
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM pipeline_node WHERE id = #{id}
+    </delete>
+</mapper>

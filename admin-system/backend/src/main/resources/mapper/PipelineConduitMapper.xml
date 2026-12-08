@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.admin.mapper.PipelineConduitMapper">
+
+    <resultMap id="ConduitMap" type="PipelineConduit">
+        <id property="id" column="id"/>
+        <result property="conduitName" column="conduit_name"/>
+        <result property="fromNode" column="from_node"/>
+        <result property="toNode" column="to_node"/>
+        <result property="length" column="length"/>
+        <result property="diameter" column="diameter"/>
+        <result property="roughness" column="roughness"/>
+        <result property="slope" column="slope"/>
+        <result property="material" column="material"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="ConduitMap">
+        SELECT * FROM pipeline_conduit ORDER BY conduit_name
+    </select>
+
+    <select id="findById" resultMap="ConduitMap">
+        SELECT * FROM pipeline_conduit WHERE id = #{id}
+    </select>
+
+    <select id="findByName" resultMap="ConduitMap">
+        SELECT * FROM pipeline_conduit WHERE conduit_name = #{conduitName}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM pipeline_conduit
+    </select>
+
+    <!-- 管道总长度：直接用存储的 length 字段求和 -->
+    <select id="totalLength" resultType="java.lang.Double">
+        SELECT COALESCE(SUM(length), 0) FROM pipeline_conduit
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO pipeline_conduit (conduit_name, from_node, to_node, length, diameter, roughness, slope, material, description, geom)
+        VALUES (#{conduitName}, #{fromNode}, #{toNode}, #{length}, #{diameter}, #{roughness}, #{slope}, #{material}, #{description},
+            (SELECT ST_GeomFromText(CONCAT('LINESTRING(', fn.longitude, ' ', fn.latitude, ', ', tn.longitude, ' ', tn.latitude, ')'))
+             FROM pipeline_node fn, pipeline_node tn
+             WHERE fn.node_name = #{fromNode} AND tn.node_name = #{toNode}))
+    </insert>
+
+    <update id="update">
+        UPDATE pipeline_conduit SET
+            conduit_name = #{conduitName},
+            from_node = #{fromNode},
+            to_node = #{toNode},
+            length = #{length},
+            diameter = #{diameter},
+            roughness = #{roughness},
+            slope = #{slope},
+            material = #{material},
+            description = #{description},
+            geom = (SELECT ST_GeomFromText(CONCAT('LINESTRING(', fn.longitude, ' ', fn.latitude, ', ', tn.longitude, ' ', tn.latitude, ')'))
+                    FROM pipeline_node fn, pipeline_node tn
+                    WHERE fn.node_name = #{fromNode} AND tn.node_name = #{toNode})
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM pipeline_conduit WHERE id = #{id}
+    </delete>
+</mapper>

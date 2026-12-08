@@ -1,0 +1,112 @@
+[TITLE]
+CUMT Drainage System Flood Analysis
+Generated: 2026-01-27 23:32:39
+
+[OPTIONS]
+FLOW_UNITS           LPS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+START_DATE           01/01/2024
+START_TIME           00:00:00
+REPORT_START_DATE    01/01/2024
+REPORT_START_TIME    00:00:00
+END_DATE             01/01/2024
+END_TIME             06:00:00
+SWEEP_START          01/01
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:05:00
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         0:00:30
+ALLOW_PONDING        YES
+INERTIAL_DAMPING     PARTIAL
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         1.14
+NORMAL_FLOW_LIMITED  BOTH
+SKIP_STEADY_STATE    NO
+FORCE_MAIN_EQUATION  H-W
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source
+RG1              INTENSITY 0:05     1.0      TIMESERIES TS1
+
+[SUBCATCHMENTS]
+;;Name           RainGage         Outlet           Area     Width    Slope    Imperv   N-Imperv N-Perv   S-Imperv S-Perv   PctZero  RouteTo
+S1           RG1              J1           5.00    50.0   0.01     85.0      0.015    0.1      1.6      4.0      25       OUTLET
+S2           RG1              J2           6.00    60.0   0.01     80.0      0.015    0.1      1.6      4.0      25       OUTLET
+S3           RG1              J3           4.00    40.0   0.01     90.0      0.015    0.1      1.6      4.0      25       OUTLET
+S4           RG1              J4           7.00    70.0   0.01     82.0      0.015    0.1      1.6      4.0      25       OUTLET
+S5           RG1              J5           5.50    55.0   0.01     88.0      0.015    0.1      1.6      4.0      25       OUTLET
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo    PctRouted
+S1           0.015      0.1        1.6        4.0        25         OUTLET
+S2           0.015      0.1        1.6        4.0        25         OUTLET
+S3           0.015      0.1        1.6        4.0        25         OUTLET
+S4           0.015      0.1        1.6        4.0        25         OUTLET
+S5           0.015      0.1        1.6        4.0        25         OUTLET
+
+[INFILTRATION]
+;;Subcatchment   MaxRate    MinRate    Decay      DryTime    MaxInfil
+S1           76.2       3.81       4          7          0
+S2           76.2       3.81       4          7          0
+S3           76.2       3.81       4          7          0
+S4           76.2       3.81       4          7          0
+S5           76.2       3.81       4          7          0
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded
+J1              50.00       3.00       0          0          0
+J2              49.50       3.00       0          0          0
+J3              49.00       3.00       0          0          0
+J4              48.50       3.00       0          0          0
+J5              48.00       3.00       0          0          0
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated
+O1              45.00       FREE       NO
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow
+C1              J1           J2           70.00       0.0130       0          0          0          0
+C2              J2           J3           65.00       0.0130       0          0          0          0
+C3              J3           J4           68.00       0.0130       0          0          0          0
+C4              J4           J5           72.00       0.0130       0          0          0          0
+C5              J5           O1           150.00       0.0130       0          0          0          0
+
+[XSECTIONS]
+;;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels
+C1              CIRCULAR     0.80             0          0          0          1
+C2              CIRCULAR     0.90             0          0          0          1
+C3              CIRCULAR     1.00             0          0          0          1
+C4              CIRCULAR     1.00             0          0          0          1
+C5              CIRCULAR     1.20             0          0          0          1
+
+[TIMESERIES]
+;;Name           Date       Time       Value
+TS1                         00:00      0.0
+TS1                         00:30      2.0
+TS1                         01:00      4.0
+TS1                         01:30      3.0
+TS1                         02:00      1.0
+TS1                         03:00      0.0
+
+[REPORT]
+INPUT      YES
+CONTROLS   YES
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
+
+[COORDINATES]
+;;Node           X-Coord            Y-Coord
+J1              117.144300         34.214500
+J2              117.144350         34.214550
+J3              117.144400         34.214600
+J4              117.144450         34.214650
+J5              117.144500         34.214700
+O1              117.145000         34.215000

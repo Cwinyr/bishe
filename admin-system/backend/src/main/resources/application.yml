@@ -1,0 +1,24 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: flood-admin
+  datasource:
+    url: jdbc:mysql://localhost:3306/flood_admin?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.bishe.admin.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: FloodAnalysisAdminSystemSecretKey2024CUMTBiSheProject
+  expiration: 86400000

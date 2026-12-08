@@ -1,0 +1,51 @@
+# ===== 3D 模型 / 大数据产物（体积过大，不入库）=====
+mianchi/static-server-master/public/model/
+mianchi/static-server-master/public/3dtiles/
+mianchi/static-server-master/public/image/
+output/
+_work/
+_check/
+.uploads/
+
+# ===== Python 虚拟环境与依赖缓存 =====
+.venv/
+venv/
+.m2repo/
+whl_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== Node 依赖 =====
+node_modules/
+
+# ===== Java 构建产物 =====
+target/
+*.class
+
+# ===== 环境变量 / 密钥（不入库）=====
+.env
+.env.*
+!.env.example
+
+# ===== 日志 / 扫描临时产物 =====
+*.log
+*.err
+robo_out.txt
+applocal_subdirs.txt
+bishe_files.txt
+dirs_to_scan.txt
+scan_*.txt
+scan_*.txt.err
+result_*.txt
+result_*.err
+test_py.txt
+test_result.txt
+
+# ===== IDE / 系统文件 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
